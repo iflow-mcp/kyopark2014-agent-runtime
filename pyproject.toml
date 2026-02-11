@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+packages = ["runtime_mcp"]
+
+[project]
+name = "iflow-mcp_kyopark2014-agent-runtime-use-aws"
+version = "0.1.0"
+description = "MCP server for AWS service operations using boto3"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp",
+    "boto3",
+    "colorama",
+    "rich",
+]
+
+[project.scripts]
+mcp-use-aws = "runtime_mcp.iam_auth.use_aws.mcp_server_use_aws:main"
